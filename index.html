@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- ================================================= -->
+  <!--  1. TÊTE DE LA PAGE - Ne pas toucher             -->
+  <!-- ================================================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion de Stock - Gabon | 14 jours gratuit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ================================================= -->
+  <!--  2. PAGE BLOQUÉE - S'affiche après 14 jours      -->
+  <!--  Le client voit ça quand son essai est terminé    -->
+  <!-- ================================================= -->
+  <div id="bloque" class="bloque card hidden">
+    <h2>⛔ Période d'essai terminée</h2>
+    <p>Vos 14 jours gratuits sont terminés.</p>
+
+    <p class="choix">ACHAT : <b>150 000 FCFA</b> - Une fois, c'est à vous</p>
+    <p class="choix">LOCATION : <b>15 000 FCFA / mois</b></p>
+
+    <a href="https://wa.me/212631844352" class="btn">
+      Contacter Ismaël sur WhatsApp
+    </a>
+
+    <p class="small">Vous avez déjà payé ? Entrez votre code :</p>
+    <input id="code" type="text" placeholder="Ex: GABON-2026">
+    <button id="btnActiver" type="button" class="btn">
+      Activer avec mon code
+    </button>
+  </div>
+
+  <!-- ================================================= -->
+  <!--  3. SITE PRINCIPAL - Ce que le client voit       -->
+  <!-- ================================================= -->
+  <div id="site">
+
+    <!-- ----------------------------------------------- -->
+    <!--  3.1 EN-TÊTE VERTE                              -->
+    <!-- ----------------------------------------------- -->
+    <header class="header">
+      <h1>Gérez votre stock sans stress 🇬🇦</h1>
+      <p>
+        Fini le cahier, fini les erreurs. Voyez ce qu'il vous reste en 1 clic.<br>
+        Pour boutiques et commerces à Libreville, Gabon.
+      </p>
+    </header>
+
+    <main class="container">
+
+      <!-- ----------------------------------------------- -->
+      <!--  3.2 LES 3 AVANTAGES                          -->
+      <!-- ----------------------------------------------- -->
+      <section class="card avantages">
+        <div>
+          <b>✅ Ajouter en 10 secondes</b><br>
+          Nom, prix en FCFA, quantité. C'est tout.
+        </div>
+        <div>
+          <b>✅ Alerte Stock Bas</b><br>
+          Quand il reste 5 produits, on vous prévient.
+        </div>
+        <div>
+          <b>✅ Sur téléphone</b><br>
+          Vérifiez votre stock même au marché.
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------- -->
+      <!--  3.3 BOÎTE JAUNE - PRIX + ESSAI 14 JOURS      -->
+      <!-- ----------------------------------------------- -->
+      <section class="card prix">
+        <h3>🎁 Essayez gratuitement pendant 14 jours</h3>
+        <p>
+          Sans payer. Sans engagement.
+          Il vous reste <b><span id="joursRestants">14</span> jours</b> d'essai.
+        </p>
+        <p class="prix-text">
+          <b>ACHAT : 150 000 FCFA une fois, c'est à vous</b><br>
+          OU LOCATION : 15 000 FCFA / mois
+        </p>
+        <a href="https://wa.me/212631844352" class="btn">
+          Je veux essayer - WhatsApp Ismaël
+        </a>
+      </section>
+
+      <!-- ----------------------------------------------- -->
+      <!--  3.4 FORMULAIRE - AJOUTER UN PRODUIT          -->
+      <!-- ----------------------------------------------- -->
+      <section class="card">
+        <h3>➕ Ajouter un produit</h3>
+
+        <div id="formProduit">
+          <label for="nom">Nom du produit</label>
+          <input id="nom" type="text" placeholder="Ex: Riz 5kg">
+
+          <label for="prix">Prix en FCFA</label>
+          <input id="prix" type="number" placeholder="Ex: 5000">
+
+          <label for="qte">Quantité au départ</label>
+          <input id="qte" type="number" placeholder="Ex: 20">
+
+          <!-- BOUTON AJOUTER - type="button" = ne recharge pas la page -->
+          <button type="button" id="btnAjouter" class="btn">
+            Ajouter le produit
+          </button>
+        </div>
+
+        <!-- ------------------------------------------- -->
+        <!--  3.5 TABLEAU - C'EST ICI QUE TOUT SE PASSE -->
+        <!--  Le JavaScript remplit ce tableau tout seul -->
+        <!-- ------------------------------------------- -->
+        <h3 style="margin-top: 25px;">📦 Mon Stock</h3>
+
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Produit</th>
+                <th>Prix</th>
+                <th>Stock</th>
+                <th>État</th>
+                <th>Vendre / Ajouter</th>
+                <th>Supprimer</th>
+              </tr>
+            </thead>
+            <tbody id="liste">
+              <!-- 
+                EXEMPLE DE CE QUE LE JS VA CRÉER :
+
+                <tr>
+                  <td>Riz 5kg</td>
+                  <td>5000 FCFA</td>
+                  <td>20</td>
+                  <td>✅ En stock</td>
+                  <td>
+                    <button>- Vendre 1</button>
+                    <button>+ Ajouter 1</button>
+                  </td>
+                  <td><button>Supprimer</button></td>
+                </tr>
+              -->
+            </tbody>
+          </table>
+        </div>
+
+        <p class="table-info">
+          💡 Astuce : Quand tu vends, clique sur <b>"- Vendre 1"</b>.
+          Quand tu reçois du nouveau stock, clique sur <b>"+ Ajouter 1"</b>.
+          Quand il reste 5, tu reçois une alerte.
+        </p>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================================================= -->
+  <!--  4. JAVASCRIPT - Tout à la fin, c'est normal     -->
+  <!-- ================================================= -->
+  <script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,221 @@
+/* ========================================= */
+/*  GESTION DE STOCK - GABON                 */
+/*  Auteur : Ismaël - Libreville              */
+/* ========================================= */
+
+/* ---------- 1. BASE ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f6f8;
+  color: #222;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ---------- 2. EN-TÊTE VERTE ---------- */
+.header {
+  background: #0a7a42;
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 16px;
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+/* ---------- 3. CONTENEUR + CARTES ---------- */
+.container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+}
+
+/* ---------- 4. AVANTAGES ---------- */
+.avantages {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.avantages div {
+  flex: 1;
+  min-width: 220px;
+  background: #e8f5ee;
+  padding: 15px;
+  border-radius: 10px;
+  line-height: 1.5;
+}
+
+/* ---------- 5. BOÎTE PRIX JAUNE ---------- */
+.prix {
+  background: #fff3cd;
+  border: 1px solid #ffcc00;
+}
+
+.prix-text {
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+/* ---------- 6. FORMULAIRE ---------- */
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #0a7a42;
+}
+
+/* ---------- 7. BOUTONS ---------- */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #0a7a42;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 15px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #066633;
+}
+
+/* Bouton Supprimer - Rouge */
+.btn-delete {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: bold;
+  width: auto;
+}
+
+.btn-delete:hover {
+  background: #c0392b;
+}
+
+/* ---------- 8. TABLEAU DES PRODUITS ---------- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.table th,
+.table td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+.table th {
+  background: #f8f8f8;
+  font-size: 14px;
+}
+
+.alerte {
+  color: red;
+  font-weight: bold;
+}
+
+/* ---------- 9. PAGE BLOQUÉE - ESSAI TERMINÉ ---------- */
+.bloque {
+  text-align: center;
+  padding: 40px 20px;
+  max-width: 600px;
+  margin: 40px auto;
+}
+
+.bloque h2 {
+  color: red;
+  margin-bottom: 15px;
+}
+
+.bloque .choix {
+  margin: 10px 0;
+}
+
+.bloque .small {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #888;
+}
+
+/* ---------- 10. TÉLÉPHONE ---------- */
+@media (max-width: 600px) {
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .avantages {
+    flex-direction: column;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px 5px;
+    font-size: 13px;
+  }
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+.table-info {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #666;
+  background: #f8f8f8;
+  padding: 12px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+  font-size: 14px;
+}
